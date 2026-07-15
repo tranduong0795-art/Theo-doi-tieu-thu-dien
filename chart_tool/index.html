@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biểu đồ Nhiệt độ Nắng nóng</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar for Inputs -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h2>Cài đặt Biểu đồ</h2>
+                <p>Nhập số liệu để vẽ đồ thị</p>
+            </div>
+            
+            <div class="input-group">
+                <div class="label-wrapper">
+                    <label for="dataMonth5"><span class="color-indicator color-purple"></span></label>
+                    <input type="text" id="labelMonth5" class="editable-title" value="Tháng 5/2026 (31 ngày)">
+                </div>
+                <textarea id="dataMonth5" placeholder="Nhập các số liệu, cách nhau bằng dấu phẩy, khoảng trắng, hoặc xuống dòng..." rows="5">30, 33, 28, 25, 30, 32, 31, 27, 28, 30, 30, 32, 35, 38, 37, 35, 30, 31, 31, 32, 33, 37, 41, 41, 43, 43, 41, 37, 36, 33, 37</textarea>
+            </div>
+
+            <div class="input-group">
+                <div class="label-wrapper">
+                    <label for="dataMonth6"><span class="color-indicator color-orange"></span></label>
+                    <input type="text" id="labelMonth6" class="editable-title" value="Tháng 6/2026 (30 ngày)">
+                </div>
+                <textarea id="dataMonth6" placeholder="Nhập các số liệu, cách nhau bằng dấu phẩy, khoảng trắng, hoặc xuống dòng..." rows="5">37, 38, 38, 38, 34, 38, 41, 38, 29, 31, 32, 34, 37, 40, 36, 31, 34, 35, 34, 37, 37, 40, 40, 40, 38, 32, 33, 33, 33, 33</textarea>
+            </div>
+
+            <div class="input-group">
+                <div class="label-wrapper">
+                    <label for="threshold"><span class="color-indicator color-red"></span></label>
+                    <input type="text" id="labelThreshold" class="editable-title" value="Ngưỡng Nắng nóng (°C)">
+                </div>
+                <input type="number" id="threshold" value="35" step="1">
+            </div>
+
+            <button id="drawBtn" class="primary-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                Vẽ Biểu Đồ
+            </button>
+        </aside>
+
+        <!-- Main Chart Area -->
+        <main class="chart-container glass-panel">
+            <div class="chart-wrapper">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+            
+            <!-- Custom Legend -->
+            <div class="custom-legend" id="customLegend">
+                <div class="legend-item" data-index="0">
+                    <span class="legend-line-solid" style="background-color: #8B5CF6;"></span>
+                    <span class="legend-text">Tháng 5/2026 (31 ngày)</span>
+                </div>
+                <div class="legend-item" data-index="1">
+                    <span class="legend-line-solid" style="background-color: #EA580C;"></span>
+                    <span class="legend-text">Tháng 6/2026 (30 ngày)</span>
+                </div>
+                <div class="legend-item-static">
+                    <span class="legend-line-dashed"></span>
+                    <span class="legend-text">Ngưỡng Nắng nóng 35°C</span>
+                </div>
+            </div>
+
+            <!-- Evaluation Table -->
+            <div class="evaluation-table-container">
+                <table class="evaluation-table" id="evalTable">
+                    <thead>
+                        <tr>
+                            <th class="col-index">Chỉ số</th>
+                            <th class="col-m5" id="thMonth5">Tháng 5</th>
+                            <th class="col-m6" id="thMonth6">Tháng 6</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tổng số ngày</td>
+                            <td id="td-days-5"></td>
+                            <td id="td-days-6"></td>
+                        </tr>
+                        <tr>
+                            <td id="label-hot-days">Số ngày ≥35°C</td>
+                            <td id="td-hot-days-5"></td>
+                            <td id="td-hot-days-6"></td>
+                        </tr>
+                        <tr>
+                            <td>Nhiệt độ đỉnh</td>
+                            <td id="td-max-temp-5"></td>
+                            <td id="td-max-temp-6"></td>
+                        </tr>
+                        <tr>
+                            <td>Vượt ngưỡng</td>
+                            <td id="td-over-threshold-5" class="text-purple fw-bold"></td>
+                            <td id="td-over-threshold-6" class="text-orange fw-bold"></td>
+                        </tr>
+                        <tr class="bg-pinkish">
+                            <td>Số ngày ≥40°C</td>
+                            <td id="td-severe-hot-5"></td>
+                            <td id="td-severe-hot-6"></td>
+                        </tr>
+                        <tr>
+                            <td>Nền nhiệt TB</td>
+                            <td id="td-avg-temp-5"></td>
+                            <td id="td-avg-temp-6"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js and Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
